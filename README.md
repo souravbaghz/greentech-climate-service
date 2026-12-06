@@ -71,6 +71,15 @@ curl -XPOST localhost:9000/2015-03-31/functions/function/invocations \
   -d '{"rawPath":"/history","queryStringParameters":{"country":"India"},"requestContext":{"http":{"method":"GET"}}}'
 ```
 
+### Run both clouds' official runtimes locally (Docker)
+```bash
+./aws/build.sh && sam local start-api -t aws/template.yaml -p 3100      # API Gateway + Lambda emulation
+./azure/build.sh && docker run -d -p 7071:80 -v "$PWD/azure:/home/site/wwwroot" \
+  -e AzureWebJobsScriptRoot=/home/site/wwwroot -e FUNCTIONS_WORKER_RUNTIME=python \
+  -e AzureWebJobsStorage="<Azurite connection string>" mcr.microsoft.com/azure-functions/python:4-python3.12
+```
+On an x86 machine, change `Architectures` in the template to `[x86_64]` for the local run. Screenshots from these runs are in [`docs/screenshots/local/`](docs/screenshots/local/).
+
 ## 3. Deploy to AWS (Lambda + API Gateway + Cognito)
 
 ```bash

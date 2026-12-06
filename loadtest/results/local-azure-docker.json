@@ -1,0 +1,92 @@
+{
+  "name": "local-azure-docker",
+  "url": "http://127.0.0.1:7071/api/compute",
+  "endpoint_query": "n=200000",
+  "run_at": "2026-12-06T09:14:57Z",
+  "stages": [
+    {
+      "concurrency": 1,
+      "requests": 5,
+      "success": 5,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 44.11,
+      "lat_min_ms": 17.4,
+      "lat_avg_ms": 22.5,
+      "lat_p50_ms": 18.2,
+      "lat_p95_ms": 35.5,
+      "lat_p99_ms": 38.8,
+      "lat_max_ms": 39.6,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 5
+      },
+      "wall_s": 0.11
+    },
+    {
+      "concurrency": 5,
+      "requests": 25,
+      "success": 25,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 52.02,
+      "lat_min_ms": 38.2,
+      "lat_avg_ms": 95.3,
+      "lat_p50_ms": 108.2,
+      "lat_p95_ms": 138.3,
+      "lat_p99_ms": 140.1,
+      "lat_max_ms": 140.7,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 25
+      },
+      "wall_s": 0.48
+    },
+    {
+      "concurrency": 10,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 55.18,
+      "lat_min_ms": 34.2,
+      "lat_avg_ms": 176.5,
+      "lat_p50_ms": 183.2,
+      "lat_p95_ms": 311.2,
+      "lat_p99_ms": 330.6,
+      "lat_max_ms": 330.9,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 50
+      },
+      "wall_s": 0.91
+    },
+    {
+      "concurrency": 25,
+      "requests": 125,
+      "success": 125,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 55.22,
+      "lat_min_ms": 23.9,
+      "lat_avg_ms": 448.3,
+      "lat_p50_ms": 444.3,
+      "lat_p95_ms": 696.6,
+      "lat_p99_ms": 798.8,
+      "lat_max_ms": 836.8,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 125
+      },
+      "wall_s": 2.26
+    }
+  ]
+}

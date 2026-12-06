@@ -144,13 +144,13 @@ def _from_openweathermap(city: str | None, lat: float | None, lon: float | None,
 
 def _from_open_meteo(city: str | None, lat: float | None, lon: float | None) -> dict:
     """Keyless fallback so the prototype works before an OWM key is configured."""
-    name = city
+    name, cc = city, None
     if city:
         g = _get_json("https://geocoding-api.open-meteo.com/v1/search", {"name": city, "count": 1})
         if not g.get("results"):
             raise ApiError(404, f"City '{city}' not found")
         r = g["results"][0]
-        lat, lon, name = r["latitude"], r["longitude"], r["name"]
+        lat, lon, name, cc = r["latitude"], r["longitude"], r["name"], r.get("country_code")
     w = _get_json(OPEN_METEO_BASE, {
         "latitude": lat, "longitude": lon,
         "current": "temperature_2m,apparent_temperature,relative_humidity_2m,"
@@ -159,7 +159,7 @@ def _from_open_meteo(city: str | None, lat: float | None, lon: float | None) -> 
     c = w["current"]
     return {
         "source": "open-meteo (fallback: OPENWEATHER_API_KEY not set)",
-        "location": {"name": name, "country": None, "lat": lat, "lon": lon},
+        "location": {"name": name, "country": cc, "lat": lat, "lon": lon},
         "observed_at": c.get("time"),
         "temp_c": c["temperature_2m"],
         "feels_like_c": c.get("apparent_temperature"),

@@ -88,7 +88,13 @@ With a single instance, tail latency grows from 11 ms to 2.9 s and throughput fa
 
 # 7. Evidence of deployment (Task 6)
 
-Screenshots of the live functions, the API responses, the scale-out metrics and the load-test output are in `docs/screenshots/` (see the checklist there). The deployment URLs are listed in `README.md`. The source code, IaC, tests and CI are in the GitHub repository.
+The service was run on each provider's official runtime containers: AWS SAM CLI with the Lambda Python 3.12 image, and the Azure Functions v4 host. The images below come from those runs, and all eleven are in `docs/screenshots/local/`. Cloud-console screenshots and URLs belong in `docs/screenshots/` and `README.md`.
+
+![Azure function-key auth: 401 without key, 200 with key](screenshots/local/07-azure-auth-401-vs-200.png)
+
+![AWS Lambda (SAM local) /insights response](screenshots/local/03-aws-insights-response.png)
+
+![Azure timer trigger execution](screenshots/local/09-azure-timer-trigger.png)
 
 # 8. Conclusion
 

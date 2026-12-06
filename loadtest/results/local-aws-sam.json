@@ -1,0 +1,92 @@
+{
+  "name": "local-aws-sam",
+  "url": "http://127.0.0.1:3100/compute",
+  "endpoint_query": "n=200000",
+  "run_at": "2026-12-06T09:14:49Z",
+  "stages": [
+    {
+      "concurrency": 1,
+      "requests": 5,
+      "success": 5,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 0.49,
+      "lat_min_ms": 2042.2,
+      "lat_avg_ms": 2046.2,
+      "lat_p50_ms": 2045.6,
+      "lat_p95_ms": 2052.9,
+      "lat_p99_ms": 2054.3,
+      "lat_max_ms": 2054.7,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 5
+      },
+      "wall_s": 10.23
+    },
+    {
+      "concurrency": 5,
+      "requests": 25,
+      "success": 25,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 2.4,
+      "lat_min_ms": 2032.7,
+      "lat_avg_ms": 2069.1,
+      "lat_p50_ms": 2054.6,
+      "lat_p95_ms": 2147.9,
+      "lat_p99_ms": 2172.6,
+      "lat_max_ms": 2179.4,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 25
+      },
+      "wall_s": 10.4
+    },
+    {
+      "concurrency": 10,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 4.77,
+      "lat_min_ms": 2038.0,
+      "lat_avg_ms": 2077.4,
+      "lat_p50_ms": 2055.0,
+      "lat_p95_ms": 2211.3,
+      "lat_p99_ms": 2248.4,
+      "lat_max_ms": 2261.8,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 50
+      },
+      "wall_s": 10.49
+    },
+    {
+      "concurrency": 25,
+      "requests": 125,
+      "success": 125,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 11.44,
+      "lat_min_ms": 2029.4,
+      "lat_avg_ms": 2107.1,
+      "lat_p50_ms": 2049.1,
+      "lat_p95_ms": 2472.1,
+      "lat_p99_ms": 2590.7,
+      "lat_max_ms": 2616.2,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 125
+      },
+      "wall_s": 10.93
+    }
+  ]
+}

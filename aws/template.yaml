@@ -1,0 +1,139 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  GreenTech Analytics climate service - AWS deployment (Lambda + API Gateway
+  HTTP API + Cognito OAuth 2.0 + EventBridge schedule).
+
+Parameters:
+  OpenWeatherApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+    Description: OpenWeatherMap API key (leave blank to use the keyless Open-Meteo fallback)
+  CognitoDomainPrefix:
+    Type: String
+    Default: greentech-climate-auth
+    Description: Globally-unique prefix for the Cognito hosted domain (token endpoint)
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]          # Graviton: ~20% cheaper per GB-second
+    MemorySize: 256
+    Timeout: 15
+    Environment:
+      Variables:
+        OPENWEATHER_API_KEY: !Ref OpenWeatherApiKey
+        WEATHER_CACHE_TTL_S: "300"
+        SNAPSHOT_CITIES: "Bengaluru,London,New York,Tokyo,Sydney"
+
+Resources:
+  # ---------------- OAuth 2.0 (client-credentials) via Cognito ----------------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: greentech-climate-users
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Ref CognitoDomainPrefix
+      UserPoolId: !Ref UserPool
+  ResourceServer:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Properties:
+      UserPoolId: !Ref UserPool
+      Identifier: climate-api
+      Name: Climate API
+      Scopes:
+        - ScopeName: read
+          ScopeDescription: Read climate data
+  ApiClient:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: ResourceServer
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: greentech-machine-client
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [client_credentials]
+      AllowedOAuthScopes: [climate-api/read]
+      AccessTokenValidity: 60
+      TokenValidityUnits: {AccessToken: minutes}
+
+  # ---------------- HTTPS API ----------------
+  ClimateHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      FailOnWarnings: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 200
+        ThrottlingRateLimit: 100
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Authorization, Content-Type]
+      Auth:
+        Authorizers:
+          OAuth2:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}
+              audience: [!Ref ApiClient]
+        DefaultAuthorizer: OAuth2
+
+  ClimateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: greentech-climate-api
+      CodeUri: build/
+      Handler: lambda_function.lambda_handler
+      Events:
+        Health:            # public liveness probe
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimateHttpApi
+            Method: GET
+            Path: /health
+            Auth: {Authorizer: NONE}
+        Compute:           # public CPU benchmark used by the load test
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimateHttpApi
+            Method: GET
+            Path: /compute
+            Auth: {Authorizer: NONE}
+        Data:              # everything else requires an OAuth 2.0 bearer token
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ClimateHttpApi
+            Method: ANY
+            Path: /{proxy+}
+            Auth:
+              Authorizer: OAuth2
+              AuthorizationScopes: [climate-api/read]
+
+  SnapshotFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: greentech-climate-snapshot
+      CodeUri: build/
+      Handler: lambda_function.scheduled_handler
+      Timeout: 60
+      Events:
+        Hourly:            # auto-triggered invocation (event-driven elasticity)
+          Type: Schedule
+          Properties:
+            Schedule: rate(1 hour)
+            Enabled: true
+
+Outputs:
+  ApiUrl:
+    Description: HTTPS base URL of the API
+    Value: !Sub https://${ClimateHttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  TokenUrl:
+    Description: OAuth 2.0 token endpoint (client_credentials grant)
+    Value: !Sub https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com/oauth2/token
+  ClientId:
+    Value: !Ref ApiClient
+  UserPoolId:
+    Value: !Ref UserPool

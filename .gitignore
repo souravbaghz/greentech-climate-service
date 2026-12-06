@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+aws/build/
+aws/*.zip
+aws/.aws-sam/
+azure/climate_core.py
+azure/data/
+azure/local.settings.json
+.env

@@ -1,0 +1,2 @@
+# climate_core uses only the standard library; this is the Functions SDK.
+azure-functions

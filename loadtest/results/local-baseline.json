@@ -1,0 +1,113 @@
+{
+  "name": "local-baseline",
+  "url": "http://127.0.0.1:8080/compute",
+  "endpoint_query": "n=50000",
+  "run_at": "2026-12-06T08:48:28Z",
+  "stages": [
+    {
+      "concurrency": 1,
+      "requests": 10,
+      "success": 10,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 127.28,
+      "lat_min_ms": 5.8,
+      "lat_avg_ms": 7.8,
+      "lat_p50_ms": 7.1,
+      "lat_p95_ms": 11.0,
+      "lat_p99_ms": 12.8,
+      "lat_max_ms": 13.2,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 10
+      },
+      "wall_s": 0.08
+    },
+    {
+      "concurrency": 5,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 163.12,
+      "lat_min_ms": 12.3,
+      "lat_avg_ms": 29.1,
+      "lat_p50_ms": 29.8,
+      "lat_p95_ms": 35.8,
+      "lat_p99_ms": 38.2,
+      "lat_max_ms": 38.5,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 50
+      },
+      "wall_s": 0.31
+    },
+    {
+      "concurrency": 10,
+      "requests": 100,
+      "success": 100,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 94.86,
+      "lat_min_ms": 14.3,
+      "lat_avg_ms": 72.8,
+      "lat_p50_ms": 43.3,
+      "lat_p95_ms": 55.9,
+      "lat_p99_ms": 1037.2,
+      "lat_max_ms": 1046.4,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 100
+      },
+      "wall_s": 1.05
+    },
+    {
+      "concurrency": 25,
+      "requests": 250,
+      "success": 250,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 100.11,
+      "lat_min_ms": 16.0,
+      "lat_avg_ms": 198.1,
+      "lat_p50_ms": 42.4,
+      "lat_p95_ms": 2096.5,
+      "lat_p99_ms": 2316.8,
+      "lat_max_ms": 2477.6,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 250
+      },
+      "wall_s": 2.5
+    },
+    {
+      "concurrency": 50,
+      "requests": 500,
+      "success": 500,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "throughput_rps": 63.59,
+      "lat_min_ms": 13.0,
+      "lat_avg_ms": 358.7,
+      "lat_p50_ms": 42.6,
+      "lat_p95_ms": 2875.1,
+      "lat_p99_ms": 4382.2,
+      "lat_max_ms": 7847.0,
+      "distinct_instances": 1,
+      "cold_starts": 0,
+      "cold_start_latencies_ms": [],
+      "status_codes": {
+        "200": 500
+      },
+      "wall_s": 7.86
+    }
+  ]
+}
